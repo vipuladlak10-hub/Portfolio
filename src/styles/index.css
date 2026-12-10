@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-cursive: var(--font-cursive);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-code: var(--font-code);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--success);
+  --color-error: var(--error);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo);
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Native Scrollspy support (progressive enhancement) */
+@supports (scroll-target-group: auto) {
+  .studio-scrollspy-nav {
+    scroll-target-group: auto;
+  }
+
+  .studio-scrollspy-nav a:target-current {
+    color: var(--text-primary);
+  }
+}
+
+/* Global Frosted Glassmorphism surface enhancement */
+article,
+aside,
+dialog[open],
+form,
+[class*='bg-[var(--surface)'] {
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Shimmery Aurora Emerald-Pearl text utility */
+@keyframes blueShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shimmer-blue-text {
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #fff3c4 22%,
+    #e5bd53 48%,
+    #f7da7c 72%,
+    #ffffff 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme='light'] .shimmer-blue-text {
+  background: linear-gradient(
+    110deg,
+    #0a0a0a 0%,
+    #9a7018 28%,
+    #d4a534 52%,
+    #b8891f 76%,
+    #0a0a0a 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shimmer-blue-text {
+    animation: blueShimmer 7s ease-in-out infinite;
+  }
+}
+
+/* Custom cursor hiding on fine-pointer desktops when active */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}

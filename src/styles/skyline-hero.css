@@ -1,0 +1,338 @@
+/* ==========================================================================
+   SKYLINE CINEMATIC HERO — 60FPS DUAL-CANVAS STAGE & CARD STYLES
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+}
+
+.skyline-story {
+  --sky: #6372c8;
+  --room: #151f3f;
+  --s: 1;
+  --travel: 220vh;
+  position: relative;
+  width: 100%;
+  height: calc(100vh + var(--travel));
+  height: calc(100svh + var(--travel));
+  background: var(--room);
+  color: #ffffff;
+  font-family: 'Poppins', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skyline-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.skyline-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  max-width: none !important;
+  max-height: none !important;
+  pointer-events: none;
+}
+
+.skyline-canvas--back {
+  z-index: 1;
+}
+
+.skyline-canvas--front {
+  z-index: 3;
+}
+
+.skyline-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.skyline-word {
+  position: absolute;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 330;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  user-select: none;
+}
+
+.skyline-script {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  text-shadow: 0 4px 24px rgba(21, 31, 63, 0.35);
+}
+
+.skyline-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  z-index: 5;
+  background: linear-gradient(to top, rgba(30, 20, 60, 0.58), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Build CTA Block */
+.skyline-build {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(28px * var(--s));
+  opacity: 0;
+  will-change: transform, opacity;
+  z-index: 8;
+}
+
+.skyline-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(121px * var(--s));
+  height: calc(95px * var(--s));
+  border-radius: calc(14px * var(--s));
+  background: linear-gradient(135deg, #1b224a 0%, #3b3570 50%, #7d5a96 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 calc(6px * var(--s)) calc(18px * var(--s)) rgba(30, 20, 70, 0.4);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.skyline-thumb:hover {
+  transform: scale(1.04);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.skyline-build-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: max(18px, calc(36px * var(--s)));
+  line-height: 1.06;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(20, 18, 52, 0.35);
+  user-select: none;
+}
+
+/* Editorial Paragraph */
+.skyline-para {
+  position: absolute;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: max(11px, calc(13.4px * var(--s)));
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  will-change: transform, opacity;
+  z-index: 8;
+  text-shadow: 0 2px 14px rgba(18, 16, 48, 0.4);
+}
+
+.skyline-para span {
+  display: block;
+  white-space: nowrap;
+}
+
+.skyline-para.wrap span {
+  display: inline;
+  white-space: normal;
+}
+
+/* Portfolio Showcase Cards inside the Room */
+.skyline-card {
+  --cs: var(--s);
+  --ph: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(266px * var(--cs));
+  border-radius: calc(22px * var(--cs));
+  padding: calc(12px * var(--cs)) calc(12px * var(--cs)) calc(14px * var(--cs));
+  background: #ffffff;
+  color: #24233a;
+  box-shadow: 0 14px 36px rgba(8, 10, 40, 0.42);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 12;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-align: left;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skyline-card:hover {
+  border-color: #818cf8;
+  background-color: #fafaff;
+}
+
+.skyline-card-visual {
+  position: relative;
+  width: 100%;
+  height: calc(136px * var(--cs) * var(--ph));
+  border-radius: calc(16px * var(--cs));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(11px * var(--cs));
+  color: #ffffff;
+}
+
+.skyline-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(6px * var(--cs));
+  padding: calc(9px * var(--cs)) calc(4px * var(--cs)) 0;
+  min-width: 0;
+}
+
+.skyline-card-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: max(12px, calc(13.5px * var(--cs)));
+  line-height: 1.25;
+  color: #1f1e36 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skyline-card-sub {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: max(10.5px, calc(11.5px * var(--cs)));
+  line-height: 1.3;
+  color: #65647d !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skyline-card-badge {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: max(10px, calc(11px * var(--cs)));
+  color: #3f3675 !important;
+  background: #eeedf8;
+  padding: calc(3px * var(--cs)) calc(8px * var(--cs));
+  border-radius: 999px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.skyline-card-specs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(6px * var(--cs));
+  padding: calc(9px * var(--cs)) calc(4px * var(--cs)) 0;
+  margin-top: calc(7px * var(--cs));
+  border-top: 1px solid #ececf4;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: max(10px, calc(10.8px * var(--cs)));
+  color: #4c4b63 !important;
+  overflow: hidden;
+}
+
+.skyline-card-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4px * var(--cs));
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #4c4b63 !important;
+}
+
+.skyline-room-dock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px * var(--s));
+  z-index: 13;
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

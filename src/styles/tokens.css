@@ -1,0 +1,109 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — SHIMMERY GOLDEN, BLACK & WHITE FROSTED GLASS UI
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+
+  /* Typography */
+  --font-cursive: 'Great Vibes', cursive;
+  --font-display: 'Cormorant Garamond', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.4rem);
+  --text-hero: clamp(3.75rem, 2.75rem + 4.8vw, 6.75rem);
+
+  /* Spacing & Layout */
+  --space-section: clamp(4.5rem, 8vw, 8rem);
+  --container-max: 78rem;
+  --nav-height: 4rem;
+
+  /* Radii */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.15rem;
+  --radius-xl: 1.65rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  /* Dark Theme Tokens (Default — Frosted Black Glass, Pure White & Shimmery Gold) */
+  --bg: #050506;
+  --surface: rgba(18, 17, 14, 0.56);
+  --surface-elevated: rgba(30, 27, 21, 0.62);
+  --surface-glass: rgba(15, 14, 12, 0.64);
+  --glass-highlight: rgba(255, 245, 214, 0.2);
+  --border: rgba(245, 215, 126, 0.18);
+  --border-strong: rgba(245, 215, 126, 0.36);
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2ddd2;
+  --text-muted: #9c9586;
+
+  --accent: #e5bd53;
+  --accent-hover: #f7da7c;
+  --accent-soft: rgba(229, 189, 83, 0.16);
+  --accent-secondary: #f3d278;
+  --accent-secondary-soft: rgba(243, 210, 120, 0.14);
+
+  --success: #4ade80;
+  --error: #f87171;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-highlight);
+  --shadow-md: 0 18px 44px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--glass-highlight);
+  --shadow-lg: 0 28px 72px -16px rgba(0, 0, 0, 0.88), inset 0 1px 0 var(--glass-highlight);
+  --glow-accent: 0 0 36px -4px rgba(229, 189, 83, 0.52);
+  --grid-line: rgba(245, 215, 126, 0.05);
+  --ambient-violet: rgba(229, 189, 83, 0.2);
+  --ambient-cyan: rgba(255, 244, 214, 0.11);
+  --ambient-warm: rgba(212, 165, 52, 0.15);
+}
+
+/* Light Theme Override — Frosted Pure White Glass, Jet Black & Burnished Gold */
+:root[data-theme='light'],
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+
+  --bg: #faf8f3;
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-elevated: rgba(248, 243, 232, 0.76);
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --border: rgba(181, 135, 29, 0.18);
+  --border-strong: rgba(181, 135, 29, 0.36);
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #3f3b32;
+  --text-muted: #756e5f;
+
+  --accent: #b8891f;
+  --accent-hover: #9c7216;
+  --accent-soft: rgba(184, 137, 31, 0.12);
+  --accent-secondary: #9a7018;
+  --accent-secondary-soft: rgba(154, 112, 24, 0.12);
+
+  --success: #16a34a;
+  --error: #dc2626;
+
+  --shadow-sm: 0 4px 14px rgba(184, 137, 31, 0.08), inset 0 1px 0 var(--glass-highlight);
+  --shadow-md: 0 16px 38px -12px rgba(184, 137, 31, 0.16), inset 0 1px 0 var(--glass-highlight);
+  --shadow-lg: 0 26px 60px -16px rgba(184, 137, 31, 0.22), inset 0 1px 0 var(--glass-highlight);
+  --glow-accent: 0 0 32px -6px rgba(184, 137, 31, 0.38);
+  --grid-line: rgba(184, 137, 31, 0.06);
+  --ambient-violet: rgba(229, 189, 83, 0.22);
+  --ambient-cyan: rgba(247, 218, 124, 0.16);
+  --ambient-warm: rgba(184, 137, 31, 0.12);
+}
