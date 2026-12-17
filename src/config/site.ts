@@ -8,9 +8,9 @@ export const siteConfig: SiteConfig = {
   studioLabel: 'PORTFOLIO',
   resume: {
     available: true,
-    url: null, // Set to '/Vipul_Adlak_Resume.pdf' when a static PDF is placed in public/
+    url: '/Vipul_Adlak_Resume.pdf',
     fileName: 'Vipul_Adlak_Resume.pdf',
     fallbackNote:
-      'A direct PDF download is not attached in this build yet. Below is the verified summary from Vipul Adlak’s résumé — or you can request the PDF directly via email.',
+      'Download Vipul Adlak’s verified ATS-ready PDF résumé below or review the interactive summary.',
   },
 };

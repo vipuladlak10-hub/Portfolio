@@ -2,6 +2,7 @@ import {
   Award,
   Briefcase,
   Code2,
+  Download,
   ExternalLink,
   FolderGit2,
   GraduationCap,
@@ -12,6 +13,7 @@ import {
 import { useEffect, useRef } from 'react';
 import { profileConfig } from '@/config/profile';
 import { projectsConfig } from '@/config/projects';
+import { siteConfig } from '@/config/site';
 
 interface ResumeModalProps {
   open: boolean;
@@ -66,13 +68,23 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </h1>
         </div>
         <div className="flex items-center gap-2">
+          {siteConfig.resume.url && (
+            <a
+              href={siteConfig.resume.url}
+              download={siteConfig.resume.fileName}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] px-3.5 font-mono text-xs font-semibold text-[#0a0a0c] transition-opacity hover:opacity-90 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Download PDF</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={handlePrint}
             className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 font-mono text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Print / PDF</span>
+            <span>Print</span>
           </button>
           <button
             type="button"
